@@ -1,7 +1,7 @@
 import flet as ft
 
 def main(page: ft.Page):
-    page.title = "Sistema"
+    page.title = "Login"
     page.window_width = 500
     page.window_height = 650
 
@@ -13,10 +13,38 @@ def main(page: ft.Page):
     usuario_reg = ft.TextField(label="Nuevo usuario", width=300)
     clave_reg = ft.TextField(label="Nueva contraseña", password=True, width=300)
 
-    mensaje = ft.Text("", color="red")
+    mensaje = ft.Text("")
+
+    contenido = ft.Column()
+
+    def cambiar(e):
+        contenido.controls.clear()
+
+        if page.navigation_bar.selected_index == 0:
+            contenido.controls.append(ft.Text("Bienvenido al sistema"))
+
+        elif page.navigation_bar.selected_index == 1:
+            contenido.controls.append(ft.TextField(label="Buscar"))
+
+        elif page.navigation_bar.selected_index == 2:
+            contenido.controls.append(ft.Text("Usuario"))
+
+        page.update()
 
     def panel_principal(e=None):
         page.controls.clear()
+
+        page.navigation_bar = ft.NavigationBar(
+            destinations=[
+                ft.NavigationBarDestination(icon=ft.Icons.HOME, label="Inicio"),
+                ft.NavigationBarDestination(icon=ft.Icons.SEARCH, label="Buscar"),
+                ft.NavigationBarDestination(icon=ft.Icons.PERSON, label="Perfil"),
+            ],
+            on_change=cambiar
+        )
+
+        contenido.controls.clear()
+        contenido.controls.append(ft.Text("Bienvenido al sistema"))
 
         panel = ft.Column(
             [
@@ -26,21 +54,7 @@ def main(page: ft.Page):
                     padding=10,
                     width=450
                 ),
-                ft.Text("Bienvenido al Sistema", size=28, weight="bold"),
-                ft.Text("Has iniciado sesión correctamente"),
-                ft.Image(
-                    src="panel.png",
-                    width=400,
-                    height=400
-                ),
-                ft.Row(
-                    [
-                        ft.IconButton(icon=ft.Icons.HOME),
-                        ft.IconButton(icon=ft.Icons.SEARCH),
-                        ft.IconButton(icon=ft.Icons.PERSON)
-                    ],
-                    alignment=ft.MainAxisAlignment.SPACE_EVENLY
-                )
+                contenido
             ],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER
         )
